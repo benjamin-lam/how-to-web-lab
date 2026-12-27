@@ -9,7 +9,14 @@ button,a,input,textarea{outline-offset:4px}
 .wrap{width:min(1320px,calc(100% - 112px));margin-inline:auto}
 .skip-link{position:absolute;left:1rem;top:-5rem;z-index:10;background:#fff;padding:.7rem}
 .skip-link:focus{top:1rem}
-.demo-banner{background:var(--blue);color:#fff;text-align:center;padding:8px 20px;font-size:11px;letter-spacing:.03em}
+.demo-banner{background:var(--blue);color:#fff;text-align:center;padding:8px 20px;font-size:11px;letter-spacing:.03em;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 16px}
+.demo-banner p{margin:0}
+.lang-switch{font-size:11px;font-weight:700;letter-spacing:.04em}
+.lang-switch ul{gap:0}
+.lang-switch a{min-height:24px;padding-inline:2px}
+.lang-switch a[aria-current="true"]{text-decoration:underline;text-underline-offset:3px}
+.lang-switch li{display:flex;align-items:center}
+.lang-sep{margin-inline:8px;color:#d9e5f4}
 .site-header{height:92px;display:flex;align-items:center;justify-content:space-between}
 .wordmark{font-weight:700;font-size:21px;letter-spacing:-.08em;white-space:nowrap}
 .wordmark span{color:#eb7853;padding:0 3px}

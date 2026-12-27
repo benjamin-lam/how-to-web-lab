@@ -5,12 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Das fiktive Portfolio der Kommunikationsdesignerin Mara Beispiel – eine Demo für visuelle Identitäten, Editorial und digitale Gestaltung.">
   <title>Mara Beispiel – Gestaltung mit Haltung</title>
+  <link rel="alternate" hreflang="de" href="index.html">
+  <link rel="alternate" hreflang="en" href="en/index.html">
+  <link rel="alternate" hreflang="x-default" href="index.html">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
-  <div class="demo-banner">Ein fiktives Portfolio · Alle Projekte sind Konzeptstudien, keine echten Aufträge.</div>
+  <div class="demo-banner">
+    <p>Ein fiktives Portfolio · Alle Projekte sind Konzeptstudien, keine echten Aufträge.</p>
+    <nav class="lang-switch" aria-label="Sprache">
+      <ul>
+        <li><a href="index.html" hreflang="de" lang="de" aria-current="true">Deutsch</a></li>
+        <li><span class="lang-sep" aria-hidden="true">/</span><a href="en/index.html" hreflang="en" lang="en">English</a></li>
+      </ul>
+    </nav>
+  </div>
   <header class="site-header wrap">
     <a class="wordmark" href="#start" aria-label="Mara Beispiel – zum Anfang">mara<span>✳</span>beispiel</a>
     <nav aria-label="Hauptnavigation">
@@ -102,7 +113,7 @@
           <label for="message">Deine Idee</label>
           <textarea id="message" rows="3" placeholder="Was möchtest du gestalten?" required></textarea>
           <button type="submit">Demo ausprobieren <span aria-hidden="true">↗</span></button>
-          <p id="form-status" role="status" aria-live="polite"></p>
+          <p id="form-status" role="status" aria-live="polite" data-done="Demo abgeschlossen: Es wurde nichts versendet oder gespeichert."></p>
         </form>
       </div>
     </section>

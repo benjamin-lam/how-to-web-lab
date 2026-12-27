@@ -1,6 +1,31 @@
 # HOW-TO-WEB – Vertragsprüfung und WIP
 
-Prüfstand: 27.12.2026. Diese Datei hält Befunde der lokalen Portfolio-Demo fest, nicht eine Konformitäts- oder Sicherheitszusage. Statuswerte: `PASS`, `NOT_TESTED`, `NOT_APPLICABLE`.
+Prüfstand: 27.12.2026, ergänzt um die zweisprachige Darstellung am selben Tag. Diese Datei hält Befunde der lokalen Portfolio-Demo fest, nicht eine Konformitäts- oder Sicherheitszusage. Statuswerte: `PASS`, `NOT_TESTED`, `NOT_APPLICABLE`.
+
+## Zweisprachige Darstellung
+
+- Entscheidung: Deutsch bleibt in `index.html` und `stadtteilfest.html`. Englisch ist eine vollständige parallele Darstellung in `en/index.html` und `en/stadtteilfest.html`. Gestaltung, CSS-Grafiken, fiktive Projekttitel (Hallo Nachbarschaft!, Zwischenzeilen, Studio Ton) und das nicht sendende Kontaktformular bleiben erhalten. Die gestaltete Schrift auf den Konzeptflächen bleibt Deutsch und ist auf der englischen Fallseite als Teil der Identität benannt.
+- Sprachwechsel sind echte Links im bestehenden Hinweisbalken, nicht ein neues Menü. Die aktive Sprache hat `aria-current="true"`; der Linktext trägt `lang`/`hreflang`. Der sichtbare Schrägstrich ist `aria-hidden`. Relative `link rel="alternate"` benennen nur vorhandene Dateien. Keine Canonical-, Open-Graph- oder JSON-LD-Daten, weil weiterhin keine öffentliche URL festgelegt ist.
+- Vertragslücke: `python3 tools/how-to-web.py resolve "Sprache"` meldete keine passende ID (`Begriff nicht eindeutig`, mögliche IDs: keine). Dasselbe gilt für Mehrsprachigkeit und Internationalisierung im Begriffsindex. Ein Entwurf wurde nicht gepinnt. Umgesetzt wurde die Anforderung aus `website-foundation`, Titel und `html lang` an den Inhalt anzupassen, zusammen mit den bereits gepinnten Verträgen `navbar` und `form-submission`.
+- `script.js` bleibt ohne Fetch, XHR, Storage oder Beacon. Der Abschlusstext kommt aus `data-done`, damit beide Sprachen dasselbe Skript nutzen. Detailseiten laden das Skript nicht.
+
+Nachweise dieser Erweiterung, nicht als Ersatz für die offenen Kriterien unten:
+
+| Prüfung | Ergebnis |
+|---|---|
+| `python3 tools/how-to-web.py verify` | `INTEGRITY_OK`, `profile_present: true`. Hashes unverändert: `website-foundation` `a96b0ae0eec8a7fd120895bbb948d7cb9a24f11467b0b7d98a8219d241dc5bd0`, `form-submission` `1c2078b54af2299eaac596b14bd54b3e998ddff06d1c0c0bcd008918d9ca9da7`, `navbar` `f7925443309ff55491bb7ace8ebf17591286e270caecb83d4d81a72f081529c3`. |
+| `python3 tools/how-to-web.py resolve "Navigation" "Formular" "Website Foundation"` | Lokal aus den Pins aufgelöst, ohne neue Bibliotheksversion. |
+| `python3 tools/check-portfolio.py` | `PORTFOLIO_CHECK_OK`: vier Seiten, Sprachlinks, ein `main#inhalt`, Formular ohne `name`, Methode `dialog`, keine Speicher-APIs im Skript, Design-Tokens vorhanden. |
+| `node --check script.js`, `python3 -m json.tool how-to-web.config.json`, `git diff --check` | Erfolgreich. |
+| Chromium, `python3 -m http.server 8765` | Alle vier Seiten geladen. Sprachwechsel, Konzeptstudienlink, Brotkrumenrückweg und englischer Kontakt-CTA geprüft. `html lang` war `de` bzw. `en`. |
+| Überlauf 320/768/1280 CSS-Pixel | Auf allen vier Seiten `scrollWidth` gleich der gesetzten Breite, keine überstehenden Elemente in der Messung. |
+| Zielgrößen | Sprach-, Hauptnavigations-, Footer-, Detail- und Aktionslinks mindestens 24 CSS-Pixel hoch und breit bei diesen drei Breiten. |
+| Kontrast der neuen Bannerlinks | Weiß `#ffffff` auf `#2f496b`: 9,19:1. Trennzeichen `#d9e5f4` auf `#2f496b`: 7,20:1. Keine Prüfung aller Zustände. |
+| Formular Deutsch und Englisch | Gültiger Submit: passende Statusmeldung, Felder geleert, `FormData` leer, keine Storage-Keys, URL unverändert. Leerer Submit fokussiert `#name` und meldet keinen Erfolg. |
+| Sprunglink | Tab, dann Enter, auf Deutsch und Englisch: Fokus auf `main#inhalt`, Umriss `solid`. |
+| Ressourcen | Detailseite forderte lokal nur `styles.css` an. Der erste Startseitenlauf meldete zusätzlich den bestehenden Favicon-404; das ist kein neuer Datenfluss. |
+
+Nicht erneut geprüft und weiterhin offen: echte 200%-Textvergrößerung, 200%-Zoom, 400%-Reflow, vollständige Kontrastmatrix, Screenreader, Touch, reproduzierbare Performance-Messung, Hosting und Rechtsfragen. A01 bleibt für die geprüften DOM-Fakten beider Sprachen `PASS`; A03, A05, A06, A10, A11 und A12 bleiben in den unten genannten Grenzen.
 
 ## Projektentscheidungen
 
@@ -18,7 +43,7 @@ Quelle/Hash: `website-foundation`, siehe oben. Kriterien aus der gepinnten `buil
 
 | Kriterium | Status | Nachweis / Grenze |
 |---|---|---|
-| A01 Semantik, Titel, Sprache und Landmarks | PASS | Chromium DOM und Accessibility Snapshot beider Seiten: passende Seitentitel, `lang="de"`, je ein sichtbares `main`, `header`/benannte `nav`/`main`/`footer`; die Detailseite hat zusätzlich eine benannte Breadcrumb-Navigation und `aria-current="page"`. Hauptnavigationen nutzen native `ul`/`li`-Linklisten; Abschnitte haben Überschriften. |
+| A01 Semantik, Titel, Sprache und Landmarks | PASS | Chromium DOM und Accessibility Snapshot: passende Seitentitel, je ein sichtbares `main`, `header`/benannte `nav`/`main`/`footer`. Nach der Erweiterung gilt das für `lang="de"` und `lang="en"`; die Sprachnavigation ist zusätzlich benannt. Die Detailseiten haben eine benannte Breadcrumb-Navigation und `aria-current="page"`. Hauptnavigationen nutzen native `ul`/`li`-Linklisten; Abschnitte haben Überschriften. |
 | A02 Header/Footer und interne Ziele | PASS | In beiden Dokumenten aufgelöste Fragmentziele und lokale Seitenlinks; Startseite führt über „Die Konzeptstudie ansehen“ zur Detailseite, Breadcrumb und CTAs führen zurück zur Startseite bzw. deren Abschnitten. Marken sind echte Links. |
 | A03 Überschriftenhierarchie und vergrößerte/lange Inhalte | NOT_TESTED | Eine H1, Abschnitts-H2 und Projekt-H3 im DOM geprüft. Lange Inhalte und tatsächliche 200%-Textvergrößerung nicht getestet. |
 | A04 Tastatur, Sprunglink und Fokus | PASS | Mit Tab erreicht, mit Enter aktiviert: URL wechselt auf `#inhalt`, `main[tabindex="-1"]` erhält Fokus und sichtbaren 2px-Fokusrahmen. Vorwärts-/Rückwärts-Tabfolge bis zum Kontaktformular und Footerlink manuell durchlaufen. Es gibt keine Dialoge oder Menüs mit Escape-Verhalten. |
@@ -31,7 +56,7 @@ Quelle/Hash: `website-foundation`, siehe oben. Kriterien aus der gepinnten `buil
 | A11 Performance und Layoutstabilität | NOT_TESTED | Lokaler Chromium-Lauf bestätigte Navigation auf beiden HTML-Seiten und lokale Stylesheet-/Skriptanforderungen; keine externe Herkunft im Netzwerküberblick. Keine reproduzierbare Vergleichsmessung, belastbare LCP/INP/CLS-Messung oder Felddaten. |
 | A12 Sicherheit und Datenschutz | NOT_TESTED | Datenfluss im Clientcode geprüft: keine Fetch-/XHR-/Form-Übertragung und keine Speicherung; Netzwerküberblick zeigte lokale HTML/CSS/JS-Anfragen. Kontaktwerte sind nur flüchtig im Browser und werden bei gültigem Demo-Submit geleert. Secret-Scan fand keine Secrets; CodeQL (Python/JavaScript) fand null Alerts. Hosting, HTTPS, Servergrenzen, rechtliche Fragen und Produktionskonfiguration sind nicht geprüft. |
 | A13 Kriterienmapping | PASS | Dieses Dokument ordnet alle Baseline-Kriterien samt Status und Nachweis/Grund zu. |
-| A14 Beispieländerung und Regression | PASS | Die drei gepinnten Vertrags-Hashes blieben stabil und `verify` lief nach der Erweiterung ohne Integritätsfehler. Linkziele/HTML-Syntax, responsive Überläufe, Fallseiten-Rücknavigation und das bestehende lokale Kontakt-Demoformular wurden geprüft; offene Kriterien bleiben aufgeführt. |
+| A14 Beispieländerung und Regression | PASS | Die drei gepinnten Vertrags-Hashes blieben nach der Farbumstellung und nach der zweisprachigen Erweiterung stabil; `verify` lief ohne Integritätsfehler. Linkziele, Überläufe bei 320/768/1280 CSS-Pixeln, Fallseiten-Rücknavigation und das lokale Kontakt-Demoformular wurden in beiden Sprachen geprüft; offene Kriterien bleiben aufgeführt. |
 
 ## Vertrag `navbar`
 
@@ -45,7 +70,7 @@ Quelle/Hash: `navbar`, siehe oben.
 | A04 Disclosure-Zustände | NOT_APPLICABLE | Keine Untermenüs oder Disclosure-Gruppen. |
 | A05 Tab/Shift+Tab | PASS | Native Links wurden mit Tab erreicht; Shift+Tab ging geordnet zurück. |
 | A06 Escape bei geöffnetem Menü | NOT_APPLICABLE | Es gibt kein aufklappbares oder mobiles Menü. |
-| A07 Labels, Ziele und Reihenfolge über Layouts | PASS | Auf beiden Seiten bleiben die drei Hauptlinks in gleicher Reihenfolge und mit denselben Abschnittszielen; relative URLs führen auf die entsprechenden Startseitenabschnitte. |
+| A07 Labels, Ziele und Reihenfolge über Layouts | PASS | Auf den deutschen und englischen Seiten bleiben die drei Hauptlinks in gleicher Reihenfolge und mit denselben Abschnittszielen. Der Sprachwechsel ist eine eigene benannte Navigation und ändert diese Reihenfolge nicht. |
 | A08 Wesentliche Ziele bei schmaler Ansicht | PASS | Alle Hauptlinks bleiben bei 320px sichtbar und bedienbar. |
 | A09 320px ohne horizontalen Überlauf | PASS | `documentElement.scrollWidth` war bei 320px gleich der Viewportbreite. |
 | A10 Navigation bei 200% Zoom | NOT_TESTED | Browserzoom-Steuerung war in der verfügbaren Browseroberfläche nicht erreichbar. |
@@ -66,7 +91,7 @@ Quelle/Hash: `form-submission`, siehe oben. Die vorhandene Interaktion ist ausdr
 | A05 Asynchroner Pending-Zustand | NOT_APPLICABLE | Kein asynchroner Submit. |
 | A06 Mehrfachauslösung/Fokus während Pending | NOT_APPLICABLE | Kein Pending oder zustandsändernder externer Vorgang. |
 | A07 Snapshot während Pending | NOT_APPLICABLE | Keine laufende Anfrage. |
-| A08 Aufgabe als erledigt melden | PASS | Status sagt ausschließlich „Demo abgeschlossen“ und unmittelbar dazu, dass nichts versendet/gespeichert wurde. |
+| A08 Aufgabe als erledigt melden | PASS | Deutsch: „Demo abgeschlossen: Es wurde nichts versendet oder gespeichert.“ Englisch: „Demo complete: Nothing was sent or stored.“ Beides nennt nur den Demo-Abschluss und keine gesendete Nachricht. |
 | A09 Ungewisser Netzwerk-Ausgang | NOT_APPLICABLE | Kein Netzwerkvorgang. |
 | A10 Wiederholungsverhalten | PASS | Keine Wiederholung oder automatische Übertragung; kein Empfänger. |
 | A11 Zugängliche dynamische Statusmeldung | PASS | `role="status"` und `aria-live="polite"`; gültiger Klick löste die sichtbare, programmatische Meldung aus. |
