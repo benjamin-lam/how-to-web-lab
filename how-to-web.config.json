@@ -7,8 +7,8 @@
   "design_tokens": {
     "color.ink": "--ink",
     "color.paper": "--paper",
-    "color.green": "--green",
-    "color.lime": "--lime",
+    "color.blue": "--blue",
+    "color.blue-light": "--blue-light",
     "color.orange": "--orange",
     "color.orange-ink": "--orange-ink"
   },
