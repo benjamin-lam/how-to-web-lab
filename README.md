@@ -8,11 +8,13 @@ Im Projektverzeichnis `python3 -m http.server 8000` ausführen und `http://local
 
 ## Übergabe und WIP
 
-Die Website besteht aus `index.html`, `styles.css` und `script.js`. Inhalte und Projektbeschreibungen stehen im HTML, die Illustrationen sind CSS-Grafiken. Das Skript unterbindet das Absenden und leert die Eingaben lokal; zusätzlich hat das Formular die Methode `dialog` und die Eingaben keine Namen, damit auch ohne den Handler keine Formulardaten übertragen werden. Es darf ohne eine ausdrücklich beauftragte neue Lösung keine echten Nachrichten versenden.
+Die Startseite besteht aus `index.html`, `styles.css` und `script.js`; `stadtteilfest.html` ist die eigene Detailseite zur ersten Konzeptstudie. Illustrationen und beispielhafte Anwendungen sind CSS-Grafiken. Das Skript unterbindet das Absenden und leert die Eingaben lokal; zusätzlich hat das Formular die Methode `dialog` und die Eingaben keine Namen, damit auch ohne den Handler keine Formulardaten übertragen werden. Es darf ohne eine ausdrücklich beauftragte neue Lösung keine echten Nachrichten versenden.
 
 ### Entdeckungen und Entscheidungen
 
 Das Repository enthielt zunächst nur eine kurze README und keine bestehende Anwendung oder Testinfrastruktur. Daher wurde ein einfacher statischer Stack ohne Framework gewählt. Die drei Aufgabenbereiche und Projekte sind bewusst als fiktiv gekennzeichnet. Die Gestaltung und die Texte sind eigene Demo-Inhalte; es wurden keine Kunden oder Aufträge behauptet.
+
+Die Farbgestaltung wurde auf Dunkelblau und Hellblau umgestellt; Koralle/Orange und warme Materialfarben bleiben als eigenständige Akzente erhalten. Die Fallseite ergänzt eine ausdrücklich fiktive Entwurfsidee und CSS-basierte Konzeptansichten, keine echten Aufträge oder produzierten Materialien.
 
 ### HOW-TO-WEB-Baseline
 
