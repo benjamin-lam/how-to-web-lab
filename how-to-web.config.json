@@ -1,0 +1,22 @@
+{
+  "format": "how-to-web-project-profile",
+  "version": "0.1",
+  "project": "Mara Beispiel – Portfolio-Demo",
+  "goal": "Eine lokal startbare, responsive Portfolio-Demo für die fiktive Kommunikationsdesignerin Mara Beispiel mit drei ausdrücklich fiktiven Konzeptstudien.",
+  "stack": "HTML, CSS, JavaScript",
+  "design_tokens": {
+    "color.ink": "--ink",
+    "color.paper": "--paper",
+    "color.blue": "--blue",
+    "color.blue-light": "--blue-light",
+    "color.orange": "--orange",
+    "color.orange-ink": "--orange-ink"
+  },
+  "constraints": [
+    "Statisches HTML, CSS und JavaScript; keine Frameworks oder Projektabhängigkeiten",
+    "Alle Portfolio-Personen und Arbeiten bleiben fiktive Demo-Inhalte",
+    "Das Kontaktformular darf keine echten Nachrichten versenden und keine Eingaben übertragen oder speichern",
+    "Keine realen Kundenreferenzen, Bewertungen, Preise oder Empfängerdaten"
+  ],
+  "decisions": "Kein Deployment oder öffentliche kanonische URL festgelegt. HOW-TO-WEB-Verträge werden in how-to-web.lock.json festgeschrieben; Projektänderungen müssen dokumentierte Prüfungen erneuern."
+}
