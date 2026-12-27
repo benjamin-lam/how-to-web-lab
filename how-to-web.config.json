@@ -9,7 +9,8 @@
     "color.paper": "--paper",
     "color.green": "--green",
     "color.lime": "--lime",
-    "color.orange": "--orange"
+    "color.orange": "--orange",
+    "color.orange-ink": "--orange-ink"
   },
   "constraints": [
     "Statisches HTML, CSS und JavaScript; keine Frameworks oder Projektabhängigkeiten",

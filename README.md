@@ -14,14 +14,19 @@ Die Website besteht aus `index.html`, `styles.css` und `script.js`. Inhalte und 
 
 Das Repository enthielt zunächst nur eine kurze README und keine bestehende Anwendung oder Testinfrastruktur. Daher wurde ein einfacher statischer Stack ohne Framework gewählt. Die drei Aufgabenbereiche und Projekte sind bewusst als fiktiv gekennzeichnet. Die Gestaltung und die Texte sind eigene Demo-Inhalte; es wurden keine Kunden oder Aufträge behauptet.
 
-### HOW-TO-WEB: offen
+### HOW-TO-WEB-Baseline
 
-Die vorgesehene dauerhafte Qualitätsbaseline ist [HOW-TO-WEB](https://blame76.github.io/how-to-web/). Der Zugriff auf diese Adresse scheiterte während der Umsetzung sowohl beim Seitenabruf (DNS-Auflösung fehlgeschlagen) als auch im Browser (`ERR_BLOCKED_BY_CLIENT`). Die tatsächlichen Integrationsvorgaben und Qualitätskriterien konnten deshalb nicht eingesehen werden. Der Link in der Website und diese Dokumentation halten die Quelle sichtbar, **ersetzen aber keine Integration und keinen Konformitätsnachweis**. Konkrete Hilfe durch HOW-TO-WEB kann bislang nicht behauptet werden; ob dort benötigte Informationen fehlen, ist unbekannt.
+[HOW-TO-WEB](https://blame76.github.io/how-to-web/) ist jetzt als projektlokale, offline prüfbare Grundlage eingerichtet:
 
-Für den nächsten Coding-Agenten: Sobald die Quelle erreichbar ist, ihre tatsächlichen Vorgaben ermitteln, die passende dauerhafte und überprüfbare Integration einrichten und bei späteren Änderungen erhalten. Bis dahin bleibt diese Anforderung offen; weder die eigenen Gestaltungsentscheidungen noch lokale Prüfungen sind als HOW-TO-WEB-Konformität zu verstehen. Falls der Zugriff weiter gesperrt ist, den Inhalt oder Zugang bei der auftraggebenden Person erfragen.
+- `AGENTS.md` enthält die dauerhafte Regel für künftige Agenten.
+- `how-to-web.config.json` hält Projektziel, Design-Tokens und Einschränkungen fest.
+- `tools/how-to-web.py` ist der geprüfte Python-Resolver ohne Zusatzabhängigkeiten.
+- `how-to-web.lock.json` pinnt die vollständigen Verträge `website-foundation`, `form-submission` und `navbar`, jeweils mit Quelle und SHA-256.
 
-### Prüfungen und offene Fragen
+Die drei verwendeten Verträge sind kanonisch. Website Foundation und Formularabsenden haben den Reifegrad „ready-for-review“; der Resolver bestätigt nur die Integrität der Snapshots, keine Erfüllung der Website-Kriterien. Kriterien, Ergebnisse, Grenzen und offene Prüfungen stehen in [`HOW-TO-WEB-CHECKS.md`](HOW-TO-WEB-CHECKS.md). Lokal kann die Vertragsbasis mit `python3 tools/how-to-web.py verify` geprüft und mit `python3 tools/how-to-web.py resolve id:website-foundation id:form-submission id:navbar` aufgelöst werden. Verträge bei Änderungen nicht stillschweigend aktualisieren.
 
-Am 27.12.2026 wurde die Seite über den lokalen Python-Server in Chromium geöffnet. Die Navigation zu „Arbeiten“, die drei Projektkarten und das Kontaktformular wurden überprüft. Bei einem ausgefüllten Formular erschienen die Demo-Rückmeldung und leere Eingabefelder; in der Netzwerkübersicht erschienen nur die drei ursprünglichen lokalen GET-Anfragen. Local Storage und Session Storage waren leer. Auch nach Entfernen des Submit-Handlers durch Klonen des Formulars führte `requestSubmit()` nicht zur Navigation; `FormData` war leer und es kam keine weitere Netzwerkanfrage hinzu. Bei 375 und 1440 Pixeln Breite entsprach die Dokumentbreite der Fensterbreite; die mobile Seite wurde zusätzlich visuell angesehen. Die Browserkonsole meldete keine Fehler. `node --check script.js` und `git diff --check` liefen ohne Fehler.
+### Übergabe
 
-Es existiert keine automatisierte Testsuite. Andere Browser, assistive Technologien, eine vollständige Barrierefreiheitsprüfung und die HOW-TO-WEB-Kriterien wurden nicht geprüft. Ein echtes Kontaktziel und eine Verarbeitung personenbezogener Daten sind ausdrücklich nicht Teil dieser Demo.
+Die HOW-TO-WEB-Prüfung führte zu gezielten Anpassungen: Der Sprunglink fokussiert nun den Hauptinhalt, globale Navigations- und Footerlinks erreichen mindestens 24 CSS-Pixel Höhe, und auffällige Text-/Hintergrundkombinationen wurden kontraststärker gewählt. Das Kontaktformular bleibt eine nicht übertragende Demo. Eine echte öffentliche URL oder ein Deployment wurde nicht vorgegeben; deshalb sind keine Canonical-, Open-Graph- oder strukturierten Daten erfunden worden. Seitenmetadaten und der eigenständige Metadatenvertrag sind bei einer späteren Veröffentlichung neu zu entscheiden.
+
+Es gibt weiterhin keine automatisierte Projekt-Testsuite. Die lokale Startanleitung steht oben; dokumentierte Browserprüfungen sind keine vollständige Barrierefreiheits-, Sicherheits- oder Konformitätszertifizierung.
