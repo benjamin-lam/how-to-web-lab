@@ -28,7 +28,7 @@ Quelle/Hash: `website-foundation`, siehe oben. Kriterien aus der gepinnten `buil
 | A09 Formulareingaben/Validierung | PASS | Labels sind per `for`/`id` zugeordnet, beide Felder sind erforderlich. Leerer Submit blockiert nativ und fokussiert das erste Feld. Bei gültigen lokalen Demo-Eingaben bleibt `FormData` leer, Felder haben keine `name`-Attribute, keine Speicher-Keys entstanden und nach Submit erschien der Hinweis, dass nichts versendet/gespeichert wurde. |
 | A10 Lade-, Fehler-, Leer- und Erfolgszustände | NOT_APPLICABLE | Es gibt keine asynchronen oder potenziell leeren Funktionen und keinen Dienst. Der Kontakttext bezeichnet ausdrücklich nur den lokalen Demo-Abschluss; es wird kein Nachrichtenversand-Erfolg behauptet. |
 | A11 Performance und Layoutstabilität | NOT_TESTED | Ein einzelner lokaler Chromium-Lab-Durchlauf bei 1280px über `python3 -m http.server 8000`: Navigation Timing 84ms; Netzwerküberblick nur lokale HTML/CSS/JS-Anfragen. Quelldateien: HTML 7367B, CSS 10106B, JS 291B. Keine reproduzierbare Vergleichsmessung, keine belastbare LCP/INP/CLS-Messung, keine Felddaten. |
-| A12 Sicherheit und Datenschutz | NOT_TESTED | Datenfluss im Clientcode geprüft: keine Fetch-/XHR-/Form-Übertragung und keine Speicherung; Netzwerküberblick zeigte lokale HTML/CSS/JS-Anfragen. Kontaktwerte sind nur flüchtig im Browser und werden bei gültigem Demo-Submit geleert. Secret-Scan und CodeQL für den aktuellen Änderungsstand stehen noch aus. Hosting, HTTPS, Servergrenzen, rechtliche Fragen und Produktionskonfiguration sind nicht geprüft. |
+| A12 Sicherheit und Datenschutz | NOT_TESTED | Datenfluss im Clientcode geprüft: keine Fetch-/XHR-/Form-Übertragung und keine Speicherung; Netzwerküberblick zeigte lokale HTML/CSS/JS-Anfragen. Kontaktwerte sind nur flüchtig im Browser und werden bei gültigem Demo-Submit geleert. Secret-Scan fand keine Secrets; CodeQL (Python/JavaScript) fand null Alerts. Hosting, HTTPS, Servergrenzen, rechtliche Fragen und Produktionskonfiguration sind nicht geprüft. |
 | A13 Kriterienmapping | PASS | Dieses Dokument ordnet alle Baseline-Kriterien samt Status und Nachweis/Grund zu. |
 | A14 Beispieländerung und Regression | PASS | Die drei gepinnten Vertrags-Hashes blieben stabil und `verify` lief nach Pinning ohne Integritätsfehler. Betroffene manuelle Browserchecks sowie HTML/JS-Prüfungen wurden nach den kleinen UI-Anpassungen erneut ausgeführt; offene Kriterien bleiben aufgeführt. |
 
@@ -78,7 +78,7 @@ Quelle/Hash: `form-submission`, siehe oben. Die vorhandene Interaktion ist ausdr
 - `python3 -m json.tool how-to-web.config.json`, `node --check script.js` und `git diff --check` erfolgreich.
 - Lokaler Python-HTTP-Server und Chromium: sichtbare Hauptstruktur, Navigationsziele, Skiplink-Fokus, Tastaturfolge, Pflichtfeldblockade und Demo-Submit geprüft. Keine JS-Konsolenfehler. Die Netzwerkübersicht zeigte keine externen Anforderungen. Bei Breiten 320/768/1280 CSS-Pixeln kein Seitenüberlauf.
 - Relevante CSS-Kontrastpaare wurden mit WCAG-Relativluminanz-Formel per Python geprüft; Werte sind oben aufgeführt. Kein vollständiger Accessibility-Audit oder Axe-Lauf.
-- Diese lokalen Checks ersetzen weder den noch ausstehenden Secret-Scan/CodeQL-Lauf noch fachliche Security-/Accessibility-Prüfungen.
+- Secret-Scanner fand in den geänderten Dateien keine Secrets; CodeQL (Python/JavaScript) fand null Alerts. Diese Werkzeuge ersetzen keine fachlichen Security-/Accessibility-Prüfungen.
 
 ## Offene Prüfungen und nächste Schritte
 
