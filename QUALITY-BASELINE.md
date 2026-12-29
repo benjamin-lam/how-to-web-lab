@@ -29,3 +29,5 @@ Die Prüfung kontrolliert Integrität und bereits vorhandene statische Kriterien
 Die Trennung wurde als Reaktion auf einen fachlichen Einwand im öffentlichen Austausch ergänzt: Wenn der Implementierungsagent seine eigenen Abnahmetests ändern darf, kann er statt der Anwendung den Test reparieren. Die erste Version der Portfolio-Prüfung wurde vom zweiten Agenten selbst angelegt. Diese Weiterentwicklung bewahrt die bestehenden Kriterien und macht ihre unabhängige Freigabe explizit.
 
 Lokal geprüft: reguläre HTML-Änderung wird akzeptiert; fehlerhafte Anwendung, verändertes Prüfskript, Prüfskript plus fehlerhafte Anwendung, Prüfskript plus Hash-Datei, veränderter Workflow und neues Werkzeug werden abgelehnt. Die Integrität der HOW-TO-WEB-Vertragspins blieb erhalten.
+
+<!-- Vorübergehender CI-Funktionstest; nicht zur Übernahme vorgesehen. -->
