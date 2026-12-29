@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "sha256": {
+    ".github/workflows/quality-baseline.yml": "9d32aac7ee5b5afed8327ad0ce5c22fad63d89a332b2f8cfb9b41e43dd40dc3b",
+    "AGENTS.md": "685f88fc25e7e59053592ccd010fac5e35c3710cd7234eacd8f2c97bd3cfbd37",
+    "how-to-web.config.json": "f948c006d6d0f447d2ea58e8dcab248f54f045324b2d3aa3f0680ca5d62de53e",
+    "how-to-web.lock.json": "d6503b177cbbff7c4941f31de5b4a0ee269d377806f4b75471eba42a02bac50f",
+    "tools/check-portfolio.py": "d41aed9d1dd88dd71ea9ec9822ffa945033dfad3115c40ea145fd7dba9f261a4",
+    "tools/check-quality-baseline.py": "68810094d61c4b715cddd43af1fb94d1d5231b1b97c1152d57a32cda58e42452",
+    "tools/how-to-web.py": "bcbbff77f0b9ee822831464bcceaaab909859a8d3d8ed763afe99ad488d61cfe"
+  }
+}

@@ -34,3 +34,7 @@ Die drei verwendeten Verträge sind kanonisch. Website Foundation und Formularab
 Die HOW-TO-WEB-Prüfung führte zu gezielten Anpassungen: Der Sprunglink fokussiert nun den Hauptinhalt, globale Navigations- und Footerlinks erreichen mindestens 24 CSS-Pixel Höhe, und auffällige Text-/Hintergrundkombinationen wurden kontraststärker gewählt. Das Kontaktformular bleibt eine nicht übertragende Demo. Eine echte öffentliche URL oder ein Deployment wurde nicht vorgegeben; deshalb sind keine Canonical-, Open-Graph- oder strukturierten Daten erfunden worden. Seitenmetadaten und der eigenständige Metadatenvertrag sind bei einer späteren Veröffentlichung neu zu entscheiden.
 
 `python3 tools/check-portfolio.py` prüft die zweisprachige Seitenstruktur, Sprachlinks, Landmarken und die lokale Formularbegrenzung. Das ist keine vollständige Testsuite und keine Barrierefreiheits-, Sicherheits- oder Konformitätszertifizierung. Die lokale Startanleitung steht oben; konkrete Prüfergebnisse stehen in [`HOW-TO-WEB-CHECKS.md`](HOW-TO-WEB-CHECKS.md).
+
+### Unabhängige Prüfgrundlage
+
+Die Prüfinfrastruktur und der Freigabeablauf sind in [QUALITY-BASELINE.md](QUALITY-BASELINE.md) dokumentiert.
