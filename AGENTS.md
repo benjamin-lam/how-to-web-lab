@@ -11,3 +11,9 @@ HOW-TO-WEB ist die dauerhaft gepflegte Qualitätsbaseline dieses Projekts. Sie g
 - Ordne relevante Abnahmekriterien (Vertrags-ID, SHA-256, Kriteriums-ID) dauerhaften Zielprojekttests oder manuellen Prüfungen zu. Führe betroffene und bestehende Regressionstests aus. Dokumentiere in der Projektprüfdokumentation konkrete Befehle, Ergebnisse und nicht geprüfte Kriterien. Eine Integritätsprüfung, CI oder Axe allein beweist weder Sicherheit noch vollständige Barrierefreiheit.
 - Hinterlasse Projektprofil, Lockdatei, Prüfmapping, Entscheidungen und Testnachweise im Projekt, damit der nächste Agent ohne Chatverlauf fortsetzen kann. Keine Zugangsdaten, personenbezogenen Daten oder erfundenen Nachweise speichern.
 <!-- HOW-TO-WEB:END -->
+
+## Unabhängige Prüfgrundlage
+
+- Für Implementierungsaufträge bleiben `tools/`, `.github/`, das Projektprofil, der Vertrags-Lock, diese Agentenregeln und `quality-baseline.json` unverändert.
+- Prüfe gegen den zuletzt menschlich freigegebenen Basis-Commit, nicht gegen ein vom Implementierungsagenten verändertes Prüfskript.
+- Notwendige Änderungen der Prüfgrundlage separat vorlegen und begründen. Erst nach menschlicher Freigabe und Aktualisierung der Hashes wird sie zur neuen Basis. Ein grüner selbst geschriebener Test ersetzt diese Freigabe nicht.
